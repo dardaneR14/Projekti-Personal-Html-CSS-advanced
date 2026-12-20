@@ -1,0 +1,1345 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --black: #101012;
+    --dark: #19191d;
+    --dark-light: #202025;
+
+    --white: #f1eee9;
+    --muted: #a5a0a0;
+
+    --red: #bd343e;
+    --pink: #c58b9d;
+    --blue: #5878ad;
+    --burgundy: #762f43;
+    --green: #79956b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   2. NAVIGATION
+========================================= */
+
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    background: var(--black);
+    border-bottom: 1px solid #ffffff20;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.logo span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-note {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   3. INTRODUCTION COLLAGE
+========================================= */
+
+.intro {
+    position: relative;
+    isolation: isolate;
+
+    margin: 22px 3%;
+    padding: 25px 6% 55px;
+
+    min-height: 690px;
+
+    background: #222226;
+    border: 1px solid #ffffff20;
+    overflow: hidden;
+}
+
+
+/* Background texture and grid */
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(#ffffff0A 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0A 1px, transparent 1px);
+
+    background-size: 65px 65px;
+    pointer-events: none;
+}
+
+
+/* Top and bottom labels */
+
+.intro-top,
+.intro-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.intro-bottom {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 22px;
+}
+
+
+/* Main headline */
+
+.intro-content {
+    position: relative;
+    min-height: 530px;
+}
+
+.intro-title {
+    position: absolute;
+    z-index: 5;
+
+    left: 2%;
+    top: 115px;
+
+    max-width: 490px;
+}
+
+.tiny-label {
+    color: var(--pink);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.intro-title h1 {
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: 0.87;
+    font-weight: normal;
+    letter-spacing: -5px;
+
+    margin: 25px 0;
+}
+
+.intro-title h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.intro-title p {
+    max-width: 280px;
+    color: #C4C0BF;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.intro-link {
+    display: inline-block;
+
+    color: var(--white);
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 7px;
+}
+
+.intro-link:hover {
+    color: var(--pink);
+}
+
+
+/* Collage positioning area */
+
+.intro-collage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+
+/* Photos */
+
+.photo {
+    position: absolute;
+    padding: 9px;
+    background: var(--white);
+
+    box-shadow: 4px 8px 20px #00000070;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-eye {
+    width: 230px;
+    height: 270px;
+
+    right: 10%;
+    top: 30px;
+
+    transform: rotate(7deg);
+    z-index: 3;
+}
+
+.photo-eye span {
+    display: block;
+    color: var(--black);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding-top: 8px;
+}
+
+.photo-red {
+    width: 190px;
+    height: 220px;
+
+    right: 42%;
+    top: 80px;
+
+    transform: rotate(-11deg);
+    z-index: 1;
+}
+
+.photo-object {
+    width: 190px;
+    height: 210px;
+
+    right: 2%;
+    bottom: 15px;
+
+    transform: rotate(-8deg);
+    z-index: 4;
+}
+
+.photo-extra {
+    width: 145px;
+    height: 170px;
+
+    right: 34%;
+    bottom: 0;
+
+    transform: rotate(9deg);
+    z-index: 2;
+}
+
+
+/* Decorative notes */
+
+.pink-note {
+    position: absolute;
+    right: 34%;
+    top: 25px;
+    z-index: 5;
+
+    width: 125px;
+    min-height: 105px;
+    padding: 13px;
+
+    background: var(--pink);
+    color: var(--black);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transform: rotate(9deg);
+    box-shadow: 3px 6px 12px #00000050;
+}
+
+.pink-note span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.pink-note strong {
+    font-size: 19px;
+    line-height: 1.1;
+}
+
+.red-sticker {
+    position: absolute;
+    right: 4%;
+    top: 55%;
+
+    padding: 12px 15px;
+    background: var(--red);
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+
+    transform: rotate(10deg);
+    z-index: 5;
+}
+
+.intro-scribble {
+    position: absolute;
+    right: 28%;
+    bottom: 15%;
+
+    color: var(--pink);
+    font-style: italic;
+    font-size: 17px;
+
+    transform: rotate(-8deg);
+    z-index: 5;
+}
+
+.intro-star {
+    position: absolute;
+    right: 3%;
+    top: 8%;
+
+    color: var(--red);
+    font-size: 50px;
+}
+
+
+/* =========================================
+   4. SHARED SECTION SPACING
+========================================= */
+
+.section-space {
+    padding: 90px 8%;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.section-label > span:first-child {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.label-line {
+    flex: 1;
+    height: 1px;
+    background: #ffffff25;
+}
+
+
+/* =========================================
+   5. FEATURED LORE
+========================================= */
+
+.featured {
+    background: var(--black);
+}
+
+.featured > .section-label {
+    margin-bottom: 40px;
+}
+
+.featured-collage {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 490px;
+    padding: 55px;
+
+    background: var(--dark-light);
+    overflow: hidden;
+}
+
+
+/* Subtle decorative background */
+
+.featured-collage::before {
+    content: "001";
+    position: absolute;
+    right: 5%;
+    bottom: -60px;
+
+    color: #ffffff08;
+    font-family: Arial, sans-serif;
+    font-size: 250px;
+    font-weight: bold;
+
+    z-index: -1;
+}
+
+
+/* Text */
+
+.featured-copy {
+    position: relative;
+    z-index: 5;
+    max-width: 420px;
+    padding-top: 30px;
+}
+
+.featured-copy h2 {
+    font-size: clamp(43px, 6vw, 70px);
+    line-height: 0.95;
+    font-weight: normal;
+    margin: 22px 0;
+}
+
+.featured-copy p {
+    max-width: 280px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.featured-copy a {
+    color: var(--pink);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+
+/* Featured artwork */
+
+.featured-photo {
+    position: absolute;
+    z-index: 2;
+
+    width: 43%;
+    right: 10%;
+    top: 7%;
+
+    padding: 11px;
+    background: var(--white);
+
+    transform: rotate(5deg);
+    box-shadow: 5px 9px 20px #00000070;
+}
+
+.featured-photo img {
+    display: block;
+    width: 70%;
+}
+
+.featured-tag {
+    position: absolute;
+    z-index: 4;
+
+    right: 5%;
+    top: 5%;
+
+    background: var(--red);
+    color: white;
+
+    padding: 10px 14px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    transform: rotate(8deg);
+}
+
+.featured-heart {
+    position: absolute;
+    left: 45%;
+    bottom: 12%;
+
+    color: var(--pink);
+    font-size: 55px;
+    transform: rotate(15deg);
+}
+
+.featured-warning {
+    position: absolute;
+    bottom: 22px;
+    right: 25px;
+
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   6. THE ARCHIVE
+========================================= */
+
+.archive {
+    position: relative;
+    isolation: isolate;
+
+    margin: 25px 3%;
+    padding: 55px 7% 70px;
+
+    min-height: 850px;
+
+    background: #101012;
+    border: 1px solid #ffffff18;
+    overflow: hidden;
+}
+
+
+/* Archive heading */
+
+.archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.archive-small {
+    color: var(--red);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.archive-title {
+    position: relative;
+    z-index: 5;
+
+    margin-top: 45px;
+
+    font-size: clamp(55px, 8vw, 95px);
+    font-weight: normal;
+    letter-spacing: -3px;
+}
+
+.archive-title span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.archive-description {
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Collage stage */
+
+.archive-collage {
+    position: relative;
+    min-height: 470px;
+    margin-top: 25px;
+}
+
+
+/* Individual archive files */
+
+.archive-item {
+    position: absolute;
+    display: block;
+
+    padding: 10px;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+
+    box-shadow: 5px 8px 18px #00000080;
+    transition: transform 0.3s ease;
+}
+
+.archive-item:hover {
+    z-index: 10;
+    transform: rotate(0deg) scale(1.06);
+}
+
+.archive-item img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.archive-item span {
+    display: block;
+    margin-top: 9px;
+
+    color: var(--red);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.archive-item h3 {
+    margin-top: 5px;
+
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+
+/* Different positions */
+
+.judgment {
+    width: 230px;
+    left: 5%;
+    top: 35px;
+    transform: rotate(-8deg);
+    z-index: 2;
+}
+
+.roommate {
+    width: 245px;
+    left: 38%;
+    top: 95px;
+    transform: rotate(6deg);
+    z-index: 3;
+}
+
+.hospitality {
+    width: 220px;
+    right: 3%;
+    top: 15px;
+    transform: rotate(-5deg);
+    z-index: 1;
+}
+
+
+/* Paper notes */
+
+.archive-note {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    width: 140px;
+    height: 115px;
+    padding: 14px;
+
+    box-shadow: 4px 7px 14px #00000070;
+}
+
+.note-one {
+    right: 27%;
+    top: -45px;
+
+    background: var(--pink);
+    color: var(--black);
+
+    transform: rotate(9deg);
+    z-index: 5;
+}
+
+.note-one span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.note-one strong {
+    font-size: 17px;
+}
+
+.note-two {
+    left: 23%;
+    bottom: -15px;
+
+    background: var(--red);
+    color: white;
+
+    transform: rotate(-8deg);
+    z-index: 5;
+}
+
+.note-two strong {
+    font-size: 26px;
+}
+
+.note-two span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* Stamp and handwriting */
+
+.archive-stamp {
+    position: absolute;
+    right: 8%;
+    bottom: 5px;
+
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    border: 2px solid var(--red);
+    border-radius: 50%;
+
+    color: var(--red);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+
+    transform: rotate(12deg);
+}
+
+.archive-handwriting {
+    position: absolute;
+    left: 3%;
+    bottom: 20px;
+
+    color: var(--pink);
+    font-size: 18px;
+    font-style: italic;
+
+    transform: rotate(-10deg);
+}
+
+.archive-link {
+    display: inline-block;
+    margin-top: 15px;
+
+    color: var(--white);
+    text-decoration: none;
+
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 7px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   7. RECENT RELEASES
+========================================= */
+
+.releases h2 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: normal;
+    margin: 25px 0 45px;
+}
+
+.release-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.release {
+    display: block;
+    padding: 11px;
+
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+
+    box-shadow: 5px 8px 15px #00000040;
+    transition: transform 0.3s ease;
+}
+
+.release-one {
+    transform: rotate(-3deg);
+}
+
+.release-two {
+    transform: rotate(3deg);
+}
+
+.release:hover {
+    transform: rotate(0deg) translateY(-7px);
+}
+
+.release-image {
+    position: relative;
+}
+
+.release-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.release-image span {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+
+    background: var(--red);
+    color: white;
+
+    padding: 7px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+}
+
+.release-info {
+    padding: 14px 5px 5px;
+}
+
+.release-info span {
+    color: var(--burgundy);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.release-info h3 {
+    font-size: 20px;
+    margin-top: 6px;
+}
+
+
+/* =========================================
+   8. ABOUT PREVIEW
+========================================= */
+
+.about-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+
+    background: var(--dark);
+}
+
+
+/* Image */
+
+.about-art {
+    position: relative;
+
+    padding: 11px;
+    background: var(--white);
+
+    transform: rotate(-3deg);
+    box-shadow: 5px 8px 18px #00000060;
+}
+
+.about-art img {
+    display: block;
+    width: 100%;
+}
+
+.about-art-label {
+    display: block;
+    color: var(--black);
+
+    padding-top: 10px;
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.about-art-sticker {
+    position: absolute;
+    right: -18px;
+    top: -22px;
+
+    color: var(--red);
+    font-size: 55px;
+    transform: rotate(15deg);
+}
+
+
+/* Text */
+
+.about-copy h2 {
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: normal;
+    line-height: 1;
+    margin: 25px 0;
+}
+
+.about-copy p {
+    max-width: 400px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-copy a {
+    color: var(--pink);
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
+footer {
+    padding: 45px 6% 25px;
+    background: #101012;
+    text-align: center;
+}
+
+.footer-logo {
+    color: var(--pink);
+    font-family: Arial, sans-serif;
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: var(--white);
+    margin: 8px 0 25px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #ffffff20;
+    padding-top: 18px;
+
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   10. BOB
+========================================= */
+
+.bob-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    animation: bob-wander 22s ease-in-out infinite alternate;
+}
+
+#bobButton {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    animation: bob-float 2.5s ease-in-out infinite;
+}
+
+#bobButton img {
+    display: block;
+    width: 90px;
+    height: auto;
+
+    filter: drop-shadow(3px 5px 5px #00000070);
+    transition: transform 0.2s;
+}
+
+#bobButton:hover img {
+    transform: scale(1.1);
+}
+
+.bob-fact {
+    display: none;
+
+    max-width: 190px;
+    padding: 13px;
+
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--red);
+
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+
+    box-shadow: 4px 5px 12px #00000060;
+}
+
+.bob-fact.show {
+    display: block;
+}
+
+@keyframes bob-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+@keyframes bob-wander {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-15vw);
+    }
+
+    50% {
+        transform: translateX(-30vw);
+    }
+
+    75% {
+        transform: translateX(-15vw);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    #bobButton img {
+        width: 75px;
+    }
+
+    .bob-fact {
+        max-width: 155px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bob-container,
+    #bobButton {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav {
+        gap: 18px;
+    }
+
+    .nav-note {
+        display: none;
+    }
+
+
+    /* Intro */
+
+    .intro {
+        min-height: 850px;
+    }
+
+    .intro-content {
+        min-height: 700px;
+    }
+
+    .intro-title {
+        top: 65px;
+        left: 0;
+    }
+
+    .intro-title h1 {
+        font-size: 65px;
+    }
+
+    .photo-eye {
+        width: 170px;
+        height: 200px;
+        right: 5%;
+        top: 380px;
+    }
+
+    .photo-red {
+        width: 130px;
+        height: 160px;
+        left: 5%;
+        right: auto;
+        top: 430px;
+    }
+
+    .photo-object {
+        width: 120px;
+        height: 140px;
+        right: 3%;
+        bottom: 0;
+    }
+
+    .photo-extra {
+        width: 100px;
+        height: 120px;
+        right: 42%;
+        bottom: 0;
+    }
+
+    .pink-note {
+        width: 105px;
+        min-height: 90px;
+        right: 36%;
+        top: 355px;
+    }
+
+    .pink-note strong {
+        font-size: 15px;
+    }
+
+    .red-sticker {
+        right: 2%;
+        top: 55%;
+    }
+
+    .intro-scribble {
+        left: 5%;
+        right: auto;
+        bottom: 8%;
+    }
+
+    .intro-bottom {
+        font-size: 8px;
+    }
+
+
+    /* Featured */
+
+    .featured-collage {
+        min-height: 750px;
+        padding: 35px 25px;
+    }
+
+    .featured-copy {
+        padding-top: 10px;
+    }
+
+    .featured-photo {
+        width: 75%;
+        right: 8%;
+        top: auto;
+        bottom: 8%;
+    }
+
+    .featured-tag {
+        top: auto;
+        bottom: 5%;
+    }
+
+
+    /* Archive */
+
+    .archive {
+        min-height: 1080px;
+        padding: 40px 6%;
+    }
+
+    .archive-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .archive-collage {
+        min-height: 720px;
+    }
+
+    .judgment {
+        width: 185px;
+        left: 0;
+        top: 20px;
+    }
+
+    .roommate {
+        width: 185px;
+        left: auto;
+        right: 0;
+        top: 205px;
+    }
+
+    .hospitality {
+        width: 185px;
+        left: 3%;
+        right: auto;
+        top: 400px;
+    }
+
+    .archive-note {
+        width: 105px;
+        height: 95px;
+        padding: 10px;
+    }
+
+    .note-one {
+        right: 2%;
+        top: 10px;
+    }
+
+    .note-two {
+        left: auto;
+        right: 4%;
+        bottom: 5px;
+    }
+
+    .archive-stamp {
+        right: 5%;
+        bottom: 125px;
+        width: 70px;
+        height: 70px;
+    }
+
+    .archive-handwriting {
+        left: 0;
+        bottom: 35px;
+        font-size: 13px;
+    }
+
+
+    /* Releases and about */
+
+    .release-collage {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-preview {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .section-space {
+        padding: 65px 7%;
+    }
+}
+
+
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #bobButton {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
